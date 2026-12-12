@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>工具库 · AI 工具库</title>
+<meta name="description" content="按用途筛选 AI 工具：对话、绘画、视频、办公、编程、搜索、声音。标注国内直连与免费额度。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">AI 工具库<small>云帆Ai说</small></div>
+    <nav class="site">
+      <a href="index.html">首页</a>
+      <a class="on" href="tools.html">工具库</a>
+      <a href="log.html">建站日志</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 style="margin-bottom:6px">工具库</h1>
+  <p class="lead" id="count">共 0 个工具</p>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜工具名或用途，比如「视频」「免费」">
+    <select id="cat">
+      <option value="">全部用途</option>
+    </select>
+    <select id="direct">
+      <option value="">网络：不限</option>
+      <option value="国内直连">只要国内直连</option>
+    </select>
+  </div>
+
+  <div class="grid two" id="list"></div>
+  <p class="empty" id="empty" hidden>没有匹配的工具，换个词试试。</p>
+
+  <div class="note">
+    选工具的三个判断标准：① 先看能不能用（国内直连优先）；② 再看免费额度够不够你跑通一件事；③ 最后才看功能多不多。功能多但用不上＝白装。
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 云帆Ai说</span><span>·</span>
+    <a href="https://yunfanaishuo.github.io/">个人主页</a>
+  </div>
+</footer>
+
+<script src="tools.js"></script>
+<script>
+  const qEl = document.getElementById("q");
+  const catEl = document.getElementById("cat");
+  const dirEl = document.getElementById("direct");
+  const listEl = document.getElementById("list");
+  const countEl = document.getElementById("count");
+  const emptyEl = document.getElementById("empty");
+
+  const cats = [...new Set(TOOLS.map(t => t.cat))];
+  catEl.innerHTML += cats.map(c => `<option value="${c}">${c}</option>`).join("");
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("cat")) catEl.value = params.get("cat");
+  if (params.get("q")) qEl.value = params.get("q");
+
+  function render() {
+    const q = qEl.value.trim().toLowerCase();
+    const cat = catEl.value, dir = dirEl.value;
+    const hit = TOOLS.filter(t => {
+      if (cat && t.cat !== cat) return false;
+      if (dir && t.direct !== dir) return false;
+      if (!q) return true;
+      return (t.name + t.what + t.cat + t.who + t.direct + t.free).toLowerCase().includes(q);
+    });
+    countEl.textContent = `共 ${hit.length} 个工具` + (hit.length !== TOOLS.length ? `（全库 ${TOOLS.length} 个）` : "");
+    emptyEl.hidden = hit.length > 0;
+    listEl.innerHTML = hit.map(t => `
+      <div class="tool">
+        <h3>${t.name}<span>${t.cat}</span></h3>
+        <p>${t.what}</p>
+        <p style="font-size:13px">适合：${t.who}</p>
+        <div class="meta">
+          <span class="chip">${t.direct}</span>
+          <span class="chip free">免费额度：${t.free}</span>
+          <a href="${t.site}" target="_blank" rel="noopener">${t.url}</a>
+        </div>
+      </div>`).join("");
+  }
+
+  qEl.addEventListener("input", render);
+  catEl.addEventListener("change", render);
+  dirEl.addEventListener("change", render);
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>建站日志 · AI 工具库</title>
+<meta name="description" content="一个不写代码的人，用 AI 从零做网站的完整记录：每一步做了什么、卡在哪、怎么绕过去。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">AI 工具库<small>云帆Ai说</small></div>
+    <nav class="site">
+      <a href="index.html">首页</a>
+      <a href="tools.html">工具库</a>
+      <a class="on" href="log.html">建站日志</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">全程记录</span>
+  <h1>建站日志：从「想做」到「能打开」</h1>
+  <p class="lead">不写代码的人做网站，难点不在写代码，在中间那些没人告诉你的小坎。每次卡住都记下来，别人就不用再卡一遍。</p>
+
+  <h2>2026-12-12 · 第一版上线</h2>
+  <table>
+    <tr><th style="width:110px">环节</th><th>做了什么</th></tr>
+    <tr><td>定方向</td><td>不做大而全的站，先做一件小事：把用得上的 AI 工具整理成能查的库。</td></tr>
+    <tr><td>选结构</td><td>照「数据库＋分类＋搜索」的老办法：一个数据文件、三个页面，内容以后往数据里加就行。</td></tr>
+    <tr><td>写页面</td><td>让 AI 直接出 HTML＋CSS，中文排版、手机能看，不装任何框架。</td></tr>
+    <tr><td>上线</td><td>代码传到 GitHub，开启 GitHub Pages，几分钟后就有网址了。</td></tr>
+    <tr><td>验证</td><td>自己用手机打开一遍、搜一遍、点一遍每个外链，确认不是「假装能用」。</td></tr>
+  </table>
+
+  <h2>卡住的地方（真踩过的）</h2>
+  <ol class="steps">
+    <li><b>域名解析被带偏。</b>国内网络有时会把 github.com 指到错误地址，网页一直转圈。换成能通的地址后恢复正常——不是账号问题，也不是网站挂了。</li>
+    <li><b>新账号立刻建仓库会被拦。</b>提示「现在不能执行这个操作」，等几分钟再点就成了。不是权限问题。</li>
+    <li><b>网址区分大小写和层级。</b>仓库名叫 <code>xxx.github.io</code> 的时候，网站直接在根地址；叫别的名字，要带上仓库名那一段，少一段就是 404。</li>
+  </ol>
+
+  <h2>下一步（还没做的）</h2>
+  <table>
+    <tr><th style="width:110px">要做的</th><th>为什么</th></tr>
+    <tr><td>补教程页</td><td>光有工具没有「怎么用」，新人看完还是不知道从哪下手。</td></tr>
+    <tr><td>加对比页</td><td>同类工具放一起比，比一个个点过去快。</td></tr>
+    <tr><td>换正式域名</td><td>github.io 这种地址发给别人不像正经网站。</td></tr>
+    <tr><td>让 Google／百度收录</td><td>不提交，别人搜不到，站就等于不存在。</td></tr>
+  </table>
+
+  <div class="note">
+    这一页会一直更新。想看某一版改了什么，去仓库的提交记录里也能看到——但不用看，这里就是给人看的中文版。
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 云帆Ai说</span><span>·</span>
+    <a href="https://yunfanaishuo.github.io/">个人主页</a>
+  </div>
+</footer>
+</body>
+</html>

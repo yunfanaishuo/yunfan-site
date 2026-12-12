@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 工具库 · 云帆Ai说</title>
+<meta name="description" content="给刚学 AI 的自媒体新人：20 多个 AI 工具，按用途分好、能不能国内直连、有没有免费额度，一条条写清楚。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand">AI 工具库<small>云帆Ai说</small></div>
+    <nav class="site">
+      <a class="on" href="index.html">首页</a>
+      <a href="tools.html">工具库</a>
+      <a href="log.html">建站日志</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">给刚学 AI 的人</span>
+  <h1>工具太多挑花眼？<br>按「你要干什么」来找</h1>
+  <p class="lead">市面上 AI 工具几百个，真正用得上的就十来个。这个库只收我自己在用的、能解决具体问题的，标清楚三件事：干什么用、要不要翻墙、有没有免费额度。</p>
+
+  <div class="grid three" style="margin-top:26px">
+    <a class="card link" href="tools.html">
+      <h3>工具库 →</h3>
+      <p>按用途筛选：对话、绘画、视频、办公、编程。标了国内直连和免费额度。</p>
+    </a>
+    <a class="card link" href="log.html">
+      <h3>建站日志 →</h3>
+      <p>这个网站是怎么从零做出来的：哪一步卡住、怎么绕过去，全都记着。</p>
+    </a>
+    <a class="card link" href="tools.html?cat=对话">
+      <h3>先挑一个开始 →</h3>
+      <p>不想看全库？先从「对话」类挑一个，今天就上手。</p>
+    </a>
+  </div>
+
+  <h2>先看这几个（用得最多的）</h2>
+  <div class="grid two" id="picked"></div>
+
+  <div class="note">
+    说明：工具的价格和免费额度平台一直在调，这里写的是「有没有免费额度」这种不容易过时的信息，具体价格以官网为准。海外工具在国内多数需要网络条件，标了「需网络条件」。
+  </div>
+
+  <h2>这个站怎么来的</h2>
+  <p>不写代码的人，用 AI 把想法做成了网页。代码是 AI 写的，结构、内容、判断是我自己定的。整个过程记在 <a href="log.html">建站日志</a> 里，包括卡住的地方。</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 云帆Ai说</span>
+    <span>·</span>
+    <a href="https://yunfanaishuo.github.io/">个人主页</a>
+    <span>·</span>
+    <span>内容陆续补</span>
+  </div>
+</footer>
+
+<script src="tools.js"></script>
+<script>
+  const picks = ["豆包","Kimi","即梦","剪映","DeepSeek","秘塔搜索"];
+  const box = document.getElementById("picked");
+  box.innerHTML = picks.map(n => {
+    const t = TOOLS.find(x => x.name === n);
+    if (!t) return "";
+    return `<div class="tool">
+      <h3>${t.name}<span>${t.cat}</span></h3>
+      <p>${t.what}</p>
+      <div class="meta">
+        <span class="chip">${t.direct}</span>
+        <span class="chip free">免费额度：${t.free}</span>
+        <a href="${t.site}" target="_blank" rel="noopener">${t.url}</a>
+      </div>
+    </div>`;
+  }).join("");
+</script>
+</body>
+</html>
