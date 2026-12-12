@@ -89,7 +89,7 @@
     if (rate <= 0) { $("r3").textContent = "—"; $("r4").textContent = "—"; return; }
     const hours = need / rate;
     $("r3").textContent = fmt(hours);
-    $("r4").textContent = hpd > 0 ? Math.ceil(hours / hpd) + " days" : "set hours/day";
+    if (hpd <= 0) { $("r4").textContent = "set hours/day"; } else { const d = Math.ceil(hours / hpd); $("r4").textContent = d + (d === 1 ? " day" : " days"); }
   }
   ["acts","per","cost","hrs"].forEach(id => $(id).addEventListener("input", calcGold));
   ["goal","have","rate","hpd"].forEach(id => $(id).addEventListener("input", calcGoal));
