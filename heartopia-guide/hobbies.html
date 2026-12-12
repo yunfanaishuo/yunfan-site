@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heartopia Hobbies — All 7 Hobbies, Unlocks & What They Pay</title>
+<meta name="description" content="All seven Heartopia hobbies in one filterable table: when each unlocks, who teaches it, and whether it earns gold or is collection-only.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">H</span> Heartopia Guide</a>
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a href="codes.html">Codes</a>
+      <a href="guides.html">Guides</a>
+      <a class="on" href="hobbies.html">Hobbies</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Hobby database</span>
+  <h1 style="font-size:32px;letter-spacing:-.5px;margin:14px 0 8px">All 7 hobbies</h1>
+  <p style="color:var(--muted);max-width:640px">Each hobby has its own level and its own value. Use the filters to answer the only question that matters early: <i>will this pay for my next plot?</i></p>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search a hobby, e.g. cooking, pet, fish">
+    <select id="tag">
+      <option value="">Any type</option>
+      <option value="starter">Unlocked for everyone</option>
+      <option value="money">Earns gold</option>
+      <option value="optional">Collection / optional</option>
+      <option value="late">Late unlock</option>
+    </select>
+  </div>
+
+  <p id="count" style="font-size:13px;color:var(--muted);margin:0 0 10px"></p>
+  <table>
+    <thead><tr><th style="width:150px">Hobby</th><th>Unlocks at</th><th>What it pays</th><th style="width:230px">Worth knowing</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="note">Unlock levels are reported by several public guides that do not fully agree on the numbers; the ordering is stable. If a milestone feels off in your save, trust your game.</div>
+
+  <h2>How hobbies level up</h2>
+  <p>Each hobby has an independent level. Doing the activity gives experience for that hobby only, and higher hobby levels unlock better recipes, better rods, and higher-value catches. That is why "play a bit of everything" is the slowest possible strategy: your levels get spread thin across seven tracks.</p>
+
+  <h2>Energy is the real clock</h2>
+  <p>Fishing, gathering and catching all drain energy, and cooked dishes restore it. So the loop is: cook → eat → gather → cook. A player who ignores cooking ends up waiting to regenerate instead of playing.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Heartopia Guide · fan-made, not affiliated with the game</span>
+    <span>·</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  const q = document.getElementById("q"), tag = document.getElementById("tag");
+  const rows = document.getElementById("rows"), count = document.getElementById("count");
+  const labels = {starter:"Unlocked for everyone", money:"Earns gold", optional:"Collection / optional", late:"Late unlock"};
+
+  function render() {
+    const term = q.value.trim().toLowerCase();
+    const list = HOBBIES.filter(h => {
+      if (tag.value && h.tag !== tag.value) return false;
+      if (!term) return true;
+      return (h.name + h.unlock + h.pays + h.who).toLowerCase().includes(term);
+    });
+    count.textContent = `${list.length} of ${HOBBIES.length} hobbies`;
+    rows.innerHTML = list.map(h => `
+      <tr>
+        <td><b>${h.icon} ${h.name}</b></td>
+        <td>${h.unlock}${h.who !== "—" ? `<br><span style="color:var(--muted);font-size:13px">Taught by ${h.who}</span>` : ""}</td>
+        <td>${h.pays}</td>
+        <td><span class="chip ${h.tag === "money" ? "g" : h.tag === "optional" ? "p" : "t"}">${labels[h.tag]}</span><br><span style="color:var(--muted);font-size:13.5px">${h.note}</span></td>
+      </tr>`).join("");
+  }
+  q.addEventListener("input", render);
+  tag.addEventListener("change", render);
+  render();
+</script>
+</body>
+</html>

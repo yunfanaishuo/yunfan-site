@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heartopia Beginner Guide — First Day, D.G. Levels & Hobby Picks</title>
+<meta name="description" content="A step-by-step Heartopia beginner guide: what to do on day one, the D.G. level roadmap from 1 to 16, which hobby to pick, and the gold mistakes to avoid.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">H</span> Heartopia Guide</a>
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a href="codes.html">Codes</a>
+      <a class="on" href="guides.html">Guides</a>
+      <a href="hobbies.html">Hobbies</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Beginner guide</span>
+  <h1 style="font-size:32px;letter-spacing:-.5px;margin:14px 0 8px">Your first week in Heartopia</h1>
+  <p style="color:var(--muted);max-width:660px">Heartopia is a cozy life sim where your whole progression runs on one number — your <b>D.G. level</b> (Developer's Guild). Hobbies, home plots, blueprints and shops all unlock through it. So the goal of week one is not a pretty house; it is D.G. levels.</p>
+
+  <h2>Day one, in order</h2>
+  <ol class="steps">
+    <li><b>Finish the tutorial and join the D.G. Guild.</b> You get starter tools and your first home plot. Mayor Atara walks you through it.</li>
+    <li><b>Redeem every code on the <a href="codes.html">codes page</a>.</b> It takes two minutes and it is the highest-value thing you will do all day.</li>
+    <li><b>Unlock Fishing</b> at the Fishing Village (Vanya). Catch a few, sell the duplicates — this is your first gold.</li>
+    <li><b>Plant something before you log off.</b> Crops grow in real time, so a garden you walk away from is free income tomorrow.</li>
+    <li><b>Do daily resident requests.</b> These are the steady D.G. experience drip — skipping them is the most common reason people stall at level 4.</li>
+  </ol>
+
+  <h2>The D.G. roadmap</h2>
+  <p class="sub">Milestones as reported by public guides. Exact numbers shift between patches — treat these as the shape of the curve, not gospel.</p>
+  <table>
+    <thead><tr><th style="width:90px">D.G.</th><th>What opens</th><th style="width:260px">Reported by</th></tr></thead>
+    <tbody id="ms"></tbody>
+  </table>
+  <div class="note">One honest caveat: sources disagree on whether the hobby choice lands at D.G. 5 or 6, and whether Gardening is level 2 or 3. The order is consistent even when the numbers are not.</div>
+
+  <h2>Which hobby to pick</h2>
+  <p>Cooking. Nearly every guide says the same thing: it multiplies the value of what you already grow and catch, and cooked dishes sell for a multiple of their ingredients. Bug Catching and Birdwatching are collection hobbies — fun, but they do not pay for your first expansion.</p>
+  <p><a href="hobbies.html">See the full hobby database →</a></p>
+
+  <h2>Gold: what actually pays</h2>
+  <div class="grid three">
+    <div class="card"><h3>Fishing</h3><p>Steady and always available. Rare catches are the spike; everything else is baseline income.</p></div>
+    <div class="card"><h3>Cooking</h3><p>Best return per minute once you have ingredients. The bottleneck is your garden, not your kitchen.</p></div>
+    <div class="card"><h3>Events</h3><p>Time-limited and the highest payout per hour, but you cannot plan a week around them.</p></div>
+  </div>
+
+  <h2>Mistakes that cost a week</h2>
+  <ol class="steps">
+    <li><b>Spending hobby tickets on collection hobbies first.</b> You get few tickets; income hobbies pay them back.</li>
+    <li><b>Ignoring daily requests.</b> No D.G. levels means no plots, no blueprints, no shop rotations.</li>
+    <li><b>Decorating before expanding.</b> Furniture is cheap to re-buy; a plot you cannot afford is a week of waiting.</li>
+    <li><b>Hoarding ingredients.</b> Raw crops are worth a fraction of the dish. Cook, then sell.</li>
+  </ol>
+
+  <h2>Next</h2>
+  <p>Work out whether an hour of fishing or an hour of cooking is worth more with the <a href="tools.html">gold calculator</a>, then check the <a href="hobbies.html">hobby table</a> for what unlocks next.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Heartopia Guide · fan-made, not affiliated with the game</span>
+    <span>·</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  document.getElementById("ms").innerHTML = MILESTONES.map(m => `
+    <tr><td><b>${m.dg}</b></td><td>${m.what}</td><td style="color:var(--muted);font-size:13px">${m.src}</td></tr>`).join("");
+</script>
+</body>
+</html>

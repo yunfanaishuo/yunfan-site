@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heartopia Codes (December 2026) — Active Redeem Codes</title>
+<meta name="description" content="Heartopia redeem codes checked on 12 December 2026: what each gives, when it expires, and how to redeem on mobile and PC.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">H</span> Heartopia Guide</a>
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a class="on" href="codes.html">Codes</a>
+      <a href="guides.html">Guides</a>
+      <a href="hobbies.html">Hobbies</a>
+      <a href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Last checked 12 Dec 2026</span>
+  <h1 style="font-size:32px;letter-spacing:-.5px;margin:14px 0 8px">Heartopia codes</h1>
+  <p style="color:var(--muted);max-width:640px;margin:0 0 6px">Codes come from the game's official channels and community lists. They expire fast and some are region-locked — if one fails, it is usually dead, not broken.</p>
+
+  <h2 style="margin-top:28px">Active codes</h2>
+  <p class="sub">Tap "copy", then redeem in game. The reward column is what the source list reports.</p>
+  <table>
+    <thead><tr><th style="width:190px">Code</th><th>Reward</th><th style="width:140px">Expires</th><th style="width:150px">Source</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <div class="note warn">I have not redeemed every code on a fresh account — these are transcribed from public lists dated the same day. Copy the one you need, try it, and expect a couple to be region-gated.</div>
+
+  <h2>How to redeem</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>On mobile</h3>
+      <ol class="steps">
+        <li>Open the game and tap your avatar in the top-left corner.</li>
+        <li>Go to <b>Settings</b>, then find the <b>Gift / Redeem</b> field.</li>
+        <li>Paste the code, confirm, and check your in-game <b>Mailbox</b>.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>On PC</h3>
+      <ol class="steps">
+        <li>Open the menu (Esc) and go to <b>Settings → Account</b>.</li>
+        <li>Use the redeem field, paste the code, confirm.</li>
+        <li>Rewards land in the Mailbox — some arrive after a short delay.</li>
+      </ol>
+    </div>
+  </div>
+
+  <h2>Expired codes</h2>
+  <p class="sub">Kept for reference. These no longer work.</p>
+  <p id="expired" style="font-size:14px;color:var(--muted);line-height:2.1"></p>
+
+  <h2>Why codes matter early</h2>
+  <p>Moonlight Crystals and Wishing Stars are the currencies that gate cosmetics and event pulls. For a new account, a handful of codes is often worth more than an hour of fishing — claim them before you spend gold on anything.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Heartopia Guide · fan-made, not affiliated with the game</span>
+    <span>·</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+  document.getElementById("rows").innerHTML = CODES.map(c => `
+    <tr>
+      <td><code>${c.code}</code> <button class="copy" data-c="${c.code}">copy</button></td>
+      <td>${c.reward}</td>
+      <td>${c.expires}</td>
+      <td>${c.src}</td>
+    </tr>`).join("");
+  document.getElementById("expired").innerHTML = EXPIRED.map(c => `<code>${c}</code>`).join(" ");
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".copy");
+    if (!b) return;
+    navigator.clipboard.writeText(b.dataset.c).then(() => {
+      const t = b.textContent; b.textContent = "copied"; setTimeout(() => b.textContent = t, 1200);
+    });
+  });
+</script>
+</body>
+</html>

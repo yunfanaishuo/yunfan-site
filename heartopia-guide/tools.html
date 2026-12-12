@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heartopia Gold Calculator — Is Fishing or Cooking Worth More?</title>
+<meta name="description" content="Two working Heartopia calculators: gold per hour by activity, and how many days until you can afford your next home plot.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark">H</span> Heartopia Guide</a>
+    <nav class="site">
+      <a href="index.html">Home</a>
+      <a href="codes.html">Codes</a>
+      <a href="guides.html">Guides</a>
+      <a href="hobbies.html">Hobbies</a>
+      <a class="on" href="tools.html">Tools</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <span class="eyebrow">Calculators</span>
+  <h1 style="font-size:32px;letter-spacing:-.5px;margin:14px 0 8px">What is an hour actually worth?</h1>
+  <p style="color:var(--muted);max-width:640px">Nobody publishes reliable sell prices — they change with patches. So these calculators take <i>your</i> numbers and do the arithmetic. Put in what you actually get, and they tell you which loop to grind.</p>
+
+  <h2>1 · Gold per hour</h2>
+  <p class="sub">Run it once for fishing, once for cooking, compare the two results.</p>
+  <div class="calc">
+    <div><label>Actions per hour</label><input id="acts" type="number" value="40" min="1"></div>
+    <div><label>Average gold per action</label><input id="per" type="number" value="80" min="0"></div>
+    <div><label>Ingredient / bait cost per action</label><input id="cost" type="number" value="10" min="0"></div>
+    <div><label>Hours you play per day</label><input id="hrs" type="number" value="2" min="0" step="0.5"></div>
+  </div>
+  <div class="result">
+    Net per hour: <b id="r1">—</b> &nbsp;·&nbsp; Per day: <b id="r2" style="font-size:19px">—</b>
+  </div>
+  <p class="sub" style="margin-top:10px">Net per hour = (actions × average gold) − (actions × cost). Ignore travel time if you stay in one spot; that is the point of a dedicated loop.</p>
+
+  <h2>2 · Days until your next plot</h2>
+  <div class="calc">
+    <div><label>Plot price (gold)</label><input id="goal" type="number" value="5000" min="0"></div>
+    <div><label>Gold you have now</label><input id="have" type="number" value="800" min="0"></div>
+    <div><label>Your net gold per hour</label><input id="rate" type="number" value="2800" min="0"></div>
+    <div><label>Hours per day</label><input id="hpd" type="number" value="2" min="0" step="0.5"></div>
+  </div>
+  <div class="result">
+    You need <b id="r3">—</b> hours &nbsp;·&nbsp; about <b id="r4" style="font-size:19px">—</b>
+  </div>
+
+  <h2>3 · The comparison most guides skip</h2>
+  <table>
+    <thead><tr><th>Loop</th><th>Bottleneck</th><th>When it wins</th></tr></thead>
+    <tbody>
+      <tr><td>Fishing</td><td>Energy and rod level</td><td>Early game, before your garden produces reliably</td></tr>
+      <tr><td>Cooking</td><td>Ingredients from gardening</td><td>Mid game, once you can queue crops overnight</td></tr>
+      <tr><td>Events</td><td>Availability — they are time-gated</td><td>Whenever they are up; skip everything else</td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">These are arithmetic tools, not drop-rate tables. The numbers you type in come from your own inventory, which is the only source that cannot be wrong after a patch.</div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Heartopia Guide · fan-made, not affiliated with the game</span>
+    <span>·</span>
+    <a href="index.html">Home</a>
+  </div>
+</footer>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const n = id => Math.max(0, Number($(id).value) || 0);
+  const fmt = v => v.toLocaleString("en-US", {maximumFractionDigits: 0});
+
+  function calcGold() {
+    const acts = n("acts"), per = n("per"), cost = n("cost"), hrs = n("hrs");
+    const net = acts * (per - cost);
+    $("r1").textContent = fmt(net) + " G";
+    $("r2").textContent = fmt(net * hrs) + " G";
+  }
+  function calcGoal() {
+    const goal = n("goal"), have = n("have"), rate = n("rate"), hpd = n("hpd");
+    const need = Math.max(0, goal - have);
+    if (rate <= 0) { $("r3").textContent = "—"; $("r4").textContent = "—"; return; }
+    const hours = need / rate;
+    $("r3").textContent = fmt(hours);
+    $("r4").textContent = hpd > 0 ? Math.ceil(hours / hpd) + " days" : "set hours/day";
+  }
+  ["acts","per","cost","hrs"].forEach(id => $(id).addEventListener("input", calcGold));
+  ["goal","have","rate","hpd"].forEach(id => $(id).addEventListener("input", calcGoal));
+  calcGold(); calcGoal();
+</script>
+</body>
+</html>
